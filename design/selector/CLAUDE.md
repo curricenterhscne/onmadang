@@ -53,6 +53,7 @@ selector/
 - 편성표 URL: `data/curriculum_${year}/${encodeURIComponent(code)}.json` (`index.html:1034`)
 - 학과가 있는 학교는 `schools.json`의 `departments_{year}[].code` 사용 (예: `N100002532(영어과)`)
 - 파일명에 괄호·한글이 들어가므로 **`encodeURIComponent` 필수**
+- ⚠️ **형제 레포 `enrollment_cne`가 이 편성표를 읽는다**(2026-12-09~). 온라인 공동교육과정 신청 과목이 소속교 편성표에 있는지 표시하는 데 쓴다. `enrollment_cne/scripts/build_school_curriculum.py`가 `curriculum_*/`에서 학교별 과목명만 뽑아 `public/school_curriculum.json`을 만든다. **편성표 파일을 바꾸면 그 스크립트를 다시 돌리고 enrollment_cne도 배포한다.** 파일 구조(`groups[].subjects[].name`·`semCredits`, 선택군의 `selectCount`·`semesters`)를 바꿀 때도 스크립트를 함께 고친다.
 
 ## 저장 방식
 
