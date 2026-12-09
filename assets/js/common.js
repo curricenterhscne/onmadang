@@ -34,6 +34,9 @@
   /* 머리글 단추 아이콘 — 업체 menu_icon01(과목 선택 실습)·02(수강신청), 11-18 */
   var IC_SEL = '<img class="head-ic" src="' + base + 'assets/img/common/menu-selector.svg" width="22" height="15" alt="">';
   var IC_ENR = '<img class="head-ic" src="' + base + 'assets/img/common/menu-enroll.svg" width="22" height="15" alt="">';
+  /* 편성표 확인 — 임시 아이콘(2026-12-09). 업체 아이콘을 받으면 파일만 바꾼다 */
+  var IC_CUR = '<img class="head-ic" src="' + base + 'assets/img/common/menu-curriculum.svg" width="22" height="15" alt="">';
+  var CUR_HREF = base + 'safety/schoolcurriculum.html#s-table';
 
   /* ── 클로버 SVG 심볼 (defs) ── */
   var svgDefs = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'
@@ -131,6 +134,7 @@
     + '<div class="head-tools">'
     +   '<a href="' + L.enroll + '" class="head-link is-enroll"' + (active === 'enroll' ? ' aria-current="page"' : '') + '>' + IC_ENR + '<span>수강신청</span></a>'
     +   '<a href="' + L.selector + '" class="head-link"' + (/design\/selector\//.test(location.pathname) ? ' aria-current="page"' : '') + '>' + IC_SEL + '<span>과목 선택 실습</span></a>'
+    +   '<a href="' + CUR_HREF + '" class="head-link"' + (/safety\/schoolcurriculum\.html/.test(location.pathname) ? ' aria-current="page"' : '') + '>' + IC_CUR + '<span>편성표 확인</span></a>'
     + '</div>'
     + '<button class="hamburger" aria-label="메뉴 열기">\u2630</button>'
     + '</div></header>';
@@ -144,6 +148,7 @@
     + '<div class="mobile-menu-shortcuts">'
     +   '<a href="' + L.enroll + '">' + IC_ENR + ' 수강신청</a>'
     +   '<a href="' + L.selector + '">' + IC_SEL + ' 과목 선택 실습</a>'
+    +   '<a href="' + CUR_HREF + '">' + IC_CUR + ' 편성표 확인</a>'
     + '</div>'
     + '</div></div>';
 
