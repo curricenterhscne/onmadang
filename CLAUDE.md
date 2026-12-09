@@ -36,13 +36,10 @@
 
 ### 2단계 진행 현황 (2026-10-21~, 2026-11-16 갱신)
 
-작업 자료는 **`docs/design-renewal/`**(계획·점검표·design-map.json·토큰 초안·QA 이미지)에 모아 둔다. 단계별 실행 프롬프트는 `prompts/06-design-renewal.md`. 날짜별 경위는 `WORKLOG.md`.
+작업 자료·진행 현황은 **`docs/design-renewal/`**, 날짜별 경위는 `WORKLOG.md`. 작업은 `main`에서 한다.
 
-- **`main`에 반영됨(2026-11-11 병합, 이후 `main`에서 작업).** 홈, 헤더·GNB·푸터, 서브페이지(고교학점제·진로·학업 설계·4대 안전망·알림·소통 마당), 시안 없는 화면, 모바일 시안 3장, 업체 디자인 가이드(11-11), 수강신청 입구 `enroll/`, 학생 수강신청 화면 `apply/app.html`(11-13)까지 들어가 있다.
 - `design-renewal-preview` 브랜치와 워크트리(`../onmadang-preview`)는 **옛 작업 자리**다. `main`보다 뒤처져 있으니 거기서 작업하지 말 것.
-- 업체 일정: 최종 납품 2026-11-18 수령·반영. **검수 완료 2026-11-25**(담당자 11-26부터 출장). 대조 결과는 `docs/design-renewal/검수대조표_2026-11.md`.
-- **아직 안 한 것**: 시안 없는 화면 디자인(업체 회신 대기 — 수강신청 1차분 sub05_00·02는 11-19 반영, sub05_01 `apply/app.html`은 11-24 `main`에 합쳤다).
-- 온라인 공동교육과정 신청 사이트(형제 레포 `enrollment_cne`)에도 같은 색·서체·머리글을 입혔다(2026-11-16). 온마당 토큰 값을 바꾸면 그쪽 `src/index.css`의 `--om-*`도 맞춘다.
+- 온라인 공동교육과정 신청 사이트(형제 레포 `enrollment_cne`)도 같은 색·서체를 쓴다. 온마당 토큰 값을 바꾸면 그쪽 `src/index.css`의 `--om-*`도 맞춘다.
 
 ---
 
@@ -82,24 +79,10 @@
 
 `design/index.html`, `design/check/`, `safety/`, `board/`, `dual_credit/`, 신규 페이지 전부.
 
-**⚠️ 2026-10-21 디자인 리뉴얼 1차 반영(DS v2.0)으로 값이 바뀌었다 — 아래가 최신.** 출처는 `docs/design-renewal/`(업체 테스트 납품분 시안 실측). 이름은 그대로 두고 값만 교체했다.
-
-```
---bg #D7F3FF   --brand #526ADC   --brand-d #3F54C4   --brand-l #6d8ad6
---accent #78F8A3   --accent-d #3C7C52   --online #61DFFF   --online-d #2a8db5
---plum #8B5ED4   --plum-d #7C52B8
---sunny #FFFFC4   --char-blue #4B6FB6
---ink #000000   --ink-menu #333333   --ink-soft #51607d   --ink-faint #8597ad
---line #c5dcef   --surface #fff   --soft #ECF9FF
---radius 20px   --radius-sm 12px   --radius-pill 999px   --radius-btn 15px   --radius-input 30px
---error #ED0202   --brand-ink #354AAA   --warn-bg #FFDDC8   --inactive #C8C8C8   --nav-current #78F8A3
---shadow / --shadow-sm / --shadow-lg   --maxw 860px
-```
-
-- **2026-11-18 디자인 가이드 PDF(최종) 반영**: `--plum` #946AD7 → #8B5ED4, 단추는 `--radius-btn`(15), 입력 칸은 `--radius-input`(30), 카드 제목 PC 최대 20px. 배지·태그·메뉴는 그대로 `--radius-pill`. `--error`는 11-18 수정본에서 #ED0202로 바뀌어 글자로도 쓸 수 있다(흰 4.55). `--brand-ink`는 밝은 바탕 위 이동 경로 글자다.
-- `--plum-d` `--sunny` `--char-blue`는 이번에 **새로 추가**된 토큰 (기존 토큰 삭제·개명 없음).
-- `--brand-d` `--accent-d`는 최종 가이드에도 값이 없어 **2026-11-18에 지금 값으로 확정**했다(`--brand-d` = DS `--kkuk-blue-600`, 흰 6.4·하늘 5.5 / `--accent-d` 흰 5.0).
-- `--shadow-sm`·`--shadow-lg`의 기준색은 `--brand`(82,106,220)로 바꿨다(11-18). `--shadow`는 가이드 값(검정 30%).
+토큰 이름과 값은 `common.css`의 `:root`를 열어 확인한다(2026-11-18 업체 최종 가이드 반영값). 쓰임 규칙:
+- 단추는 `--radius-btn`, 입력 칸은 `--radius-input`, 배지·태그·메뉴는 `--radius-pill`. 카드 제목은 PC 최대 20px.
+- `--error`는 글자색으로도 쓸 수 있다. `--brand-ink`는 밝은 바탕 위 이동 경로 글자다.
+- `--brand-d`·`--accent-d`는 업체 가이드에 값이 없어 담당자가 확정한 값이다(대비 검증 완료). 임의로 바꾸지 말 것.
 
 > **`--color-*` 토큰은 본체에 존재하지 않는다.** 이전 문서에 그렇게 적혀 있었으나 실제와 다르다. 본체 페이지에서 `var(--color-brand)`를 쓰면 아무것도 적용되지 않는다.
 
@@ -166,26 +149,7 @@
 
 ### 「진로·학업 설계」 = 질문 3관문 구조 (2026-07 재편)
 
-이전의 5단계 선형 구조(자기이해 → 교육과정이해 → 진로설계활동 → 과목선택실습 → 종합보고서)는 **폐기**했다.
-수업용 워크북을 그대로 웹으로 옮겼다가 실패한 전례가 있다. **완주를 전제하는 구조를 다시 만들지 말 것.**
-
-허브(`design/index.html`)는 위계 없는 카드 3장으로 구성한다.
-
-> ① 뭘 골라야 할지 모르겠어요 · ② 우리 학교에 뭐가 있는지 모르겠어요 · ③ 내가 고른 게 맞는지 모르겠어요
-
-| 하위 | 경로 | 역할 | 상태 |
-|---|---|---|---|
-| 진로 나침반 | `design/compass/` | 커리어넷 검사 결과 → 계열 후보 제시 (검사 자체는 만들지 않음) | ✅ |
-| 학과·과목 탐색 | `design/majors/` | 학과 → 권장과목 → selector 브리지 | ✅ |
-| 과목 선택 실습 | `design/selector/` | 학교 편성표 시뮬레이션 | ✅ |
-| 내 선택 점검 | `design/check/` | selector 내보내기 파일 → 판정 7종 + A4 점검표 | ✅ |
-| (본문 링크만) | `design/outside/` | 학교에 없는 과목 듣는 법 | ✅ |
-
-**설계 원칙**
-- 어느 지점에서 들어와도 그 화면 하나만으로 값을 준다. "1단계부터 하세요" 류 문구 금지. 번호는 순서가 아니라 이름표다.
-- 산출물은 "빈칸을 채운 설계서"가 아니라 **판정 결과지**다. 다 안 채워도 유효해야 한다.
-- 판정에 점수·등급을 부여하지 않는다. "무엇이 몇 학점 모자란지 + 어떻게 하면 되는지"로 쓴다.
-- 수강신청은 학교별 오프라인이므로 **인쇄(A4 1장) + 이미지/텍스트 공유**가 종착점이다.
+옛 5단계 선형 구조는 폐기했다(수업용 워크북을 웹으로 옮겼다가 실패). **완주를 전제하는 구조를 다시 만들지 말 것.** 허브는 위계 없는 카드 3장이다. 하위 모듈·설계 원칙(점수·등급 없음, A4 결과지 등)은 **`design/CLAUDE.md`**에 있다.
 
 ---
 
@@ -241,7 +205,7 @@
 | `design/selector/` | 과목 선택 실습 (자산②) | ✅ 사용 + CDN DS | `index.html`, `guide.html` | 기존 로직 유지 |
 | `policy/` | 개인정보처리방침·이메일무단수집거부 | ✅ 사용 | `privacy.html` `email.html` `policy.css` | 푸터에서 연결. 수집 항목이 바뀌면 `privacy.html`도 수정 |
 | `safety/` | 4대 안전망 페이지들 | ✅ 사용 | HTML 6개 (`index` + 4대 안전망 4개 + `enrollment-closed`) | 정적 콘텐츠. 기획 메모 `.md` 1개 동거 |
-| `enroll/` | **수강신청 입구**(2026-11-11) — 헤더 「수강신청」 단추(과목 선택 실습 왼쪽, 보라)로 들어온다 | ✅ 사용 | `index.html`(프로그램 4개 칸) · `closed.html?p=online\|regional\|dual\|dreamup`(공통 「기간 아님」) | **칸은 DB 신청 기간(관리 화면 「신청 기간」)을 `assets/js/enroll-status.js`로 읽어, 기간 중이면 `../apply/app.html?program=…`로 저절로 바뀐다.** 온라인 공동교육과정은 이 앱이 아니라 **별도 신청 사이트**(`enrollment-cne.vercel.app`, 형제 레포 `enrollment_cne`, Supabase 프로젝트도 따로)를 쓴다 — `enroll-status.js`의 `get('online')`이 그 사이트의 `get_enroll_status()`를 읽어, 강좌 공개~마감 기간에만 그 사이트로 연결하고 그 밖에는 「기간 아님」 안내 페이지로 보낸다(2026-11-16). 기간은 그 사이트 관리 화면에서 정한다. **지역연계는 지원청마다 기간이 달라 늘 신청 화면으로 연결**(2026-11-13, `data-always-app`). **모든 수강신청 진입점은 이 입구로 모은다**(꿈키움 `dream_up/`·고교-대학 연계 `dual_credit/`·공동교육과정 페이지 단추 → `../enroll/`, 2026-11-11). `dual_credit/enroll.js`도 날짜 배열 대신 DB 상태를 읽는다. 4대 안전망 첫 화면과 같은 `.net-tiles` 틀 |
+| `enroll/` | **수강신청 입구**(2026-11-11) — 헤더 「수강신청」 단추(과목 선택 실습 왼쪽, 보라)로 들어온다 | ✅ 사용 | `index.html`(프로그램 4개 칸) · `closed.html?p=online\|regional\|dual\|dreamup`(공통 「기간 아님」) | 칸은 DB 신청 기간을 `assets/js/enroll-status.js`로 읽어 앱 또는 「기간 아님」으로 바뀐다. 온라인은 별도 사이트(`enrollment_cne`), 지역연계는 늘 앱으로 연결. **모든 수강신청 진입점은 이 입구로 모은다.** 상세는 `apply/CLAUDE.md` |
 
 ### ⚠️ 링크되지 않는 부속 페이지 (직접 URL 배포용)
 
@@ -288,23 +252,9 @@
 - 통계 보는 법은 `apply/admin/guide/province.html` 11절(운영 담당용).
 - 새 페이지를 만들면 **직접 넣어야 한다.** 관리자 페이지(`apply/admin/`)에는 넣지 않는다.
 
-### 공유 모듈 (`design/`)
+### 공유 모듈·selector 데이터
 
-| 파일 | 역할 |
-|---|---|
-| `design/js/jinro-plan.js` | selector 내보내기 파일 → 편성표로 과목 복원. DOM 비의존 |
-| `design/js/jinro-verify.js` | 판정 엔진 7종. DOM 비의존, 콘솔 단독 테스트 가능 |
-| `design/css/jinro.css` | 진로·학업 설계 공용 스타일 + A4 인쇄 |
-| `design/data/*.json` | 2022 개정 콘텐츠 자산 17종 (편제·평가·필수이수·위계·2028 권장과목 등) |
-| `design/_dev/` | 개발용 테스트. **배포 제외 대상** |
-
-### ⚠️ selector 데이터 사용 시 반드시 지킬 것
-
-- 편성표: `design/selector/data/curriculum_{year}/{code}.json` (2025: 93 / 2026: 94)
-- `selections` 키 `g{gi}-s{si}-sem{0~5}` → `groups[gi].subjects[si]`로 복원 가능
-- 학점 집계는 selector `_buildSummary()`를 재현한다 — 지정군은 selections 무관 전량, 선택군은 `subj.opCredit || group.groupCredit`, `isSoonjeung` 그룹 제외
-- **`summary.groupBreakdown`을 그대로 쓰지 말 것.** 편성표에 `한국사` 교과군이 없고 `사회`에 섞여 있어 두 판정이 동시에 틀린다 → `design/data/group-alias.json`으로 재집계
-- 석차등급 산출 여부는 편성표 `subject.rank`(`5등급`/`-`)를 1순위로 쓴다. 규칙 추론보다 정확하다
+`design/js/`·`design/data/` 공유 모듈과 selector 데이터 규칙(**`summary.groupBreakdown`을 그대로 쓰지 말 것** 등)은 `design/CLAUDE.md`·`design/selector/CLAUDE.md`에 있다. 이 데이터를 다루기 전에 먼저 읽을 것.
 
 ### 데이터 동기화 주의
 
