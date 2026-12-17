@@ -8,6 +8,16 @@
 
 **`docs/handoff/2026-11-18-renewal.md`를 먼저 읽는다.** 다른 컴퓨터 준비, 지금 상태, 남은 일 19개(Todoist 「온마당 리뉴얼·최적화 (2026-11)」와 같은 목록)가 있다. 담당 범위는 리뉴얼·최적화이고, 운영 업무는 9월에 넘어갔다.
 
+## 2026-12-17: 수강신청 관리 화면 — 수정코드 재발급·신청 삭제 401 오류 (enrollment_cne)
+
+- 증상: 온라인 공동교육과정 추가 신청 기간에 관리자가 신청서의 수정코드 재발급·신청 삭제를 누르면 「Edge Function returned a non-2xx status code」. 명단은 그대로 보였다.
+- 원인: 함수 안의 `auth.getUser`가 **「Session not found」**로 거절(401). 같은 관리자 계정을 두 곳에서 쓰는데, 한쪽에서 로그아웃하자 `signOut()` 기본값(global)이 그 계정의 세션을 모두 끊었다. 명단은 남은 접속 토큰(최대 1시간)으로 계속 보이지만, 세션을 서버에서 확인하는 함수는 실패한다. 함수·DB·신청서에는 이상이 없었다.
+- 수정(`enrollment_cne` 7ad544d, Vercel 배포 확인):
+  - 로그아웃 5곳(`StaffLayout`·`ProtectedStaffRoute`·`StaffLoginPage`)을 `signOut({ scope: 'local' })`로. 이제 한 곳의 로그아웃이 다른 곳의 세션을 끊지 않는다.
+  - `src/lib/supabase.js`에 `functionErrorMessage()` 추가. 관리 화면 함수 오류(재발급·삭제·임시 비밀번호)가 실제 사유를 보이고, 401이면 다시 로그인하라고 안내한다.
+- 조치: 관리자가 다시 로그인한 뒤 해당 신청 삭제 성공(200) 확인.
+- 진단 방법: 함수 응답 코드는 Management API `GET /v1/projects/{ref}/analytics/endpoints/logs`로 본다. ClickHouse SQL이고 `select *`는 막혀 있다. 표 이름은 `logs` 하나이고, `source = 'function_edge_logs'`·`'auth_logs'`·`'function_logs'`로 거른다. 한 번에 24시간 이내만 조회된다. 옛 `logs.all`은 없어졌다.
+
 ## 2026-12-09 (2): 온라인 공동교육과정 — 신청 과목의 소속교 편성 여부 표시 (enrollment_cne)
 
 - 소속교 편성표에 있는 과목을 신청한 경우를 학생·교사·교육청이 알아볼 수 있게 했다. **신청은 막지 않는다**(자료가 2026년 1~5월 것이고 전입생 등 예외가 있다).
